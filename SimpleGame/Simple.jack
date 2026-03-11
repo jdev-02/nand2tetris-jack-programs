@@ -1,0 +1,67 @@
+/**
+ * The game is a simple game that lights up a piece of the screen to a corresponding key.
+ * The game is simple and you can't lose. This is a boring game.
+ */
+class Simple {
+    // x and y will be coords referenced
+    field int x;
+    field int y;
+
+    constructor Simple new() {
+        // start at first pixel box
+        let x = 0;
+        let y = 0;
+        // let user know instructions
+        do Output.printString("Use arrow keys to move and draw pixels. Press 'q' to quit.");
+        do Output.println(); // move to the next line after printing the message
+        
+        return this; // return the newly created object
+    }
+    
+    // dispose of memory since there is no garbage collection in jack
+    method void dispose() {
+        do Memory.deAlloc(this); // free the memory allocated for this object
+        return;
+    }
+    
+    /** Runs the game: process user input and display pixels */
+    method void run() {
+        var char key; // what the user presses
+        var boolean exit; // true or false for if the user is pressing q to quit
+        let key = 0; // explicitly initialize key to 0
+        let exit = false; // initialize that the user is not quitting immediately
+
+        while (~exit) { // while not exiting (game loop)
+            while (key = 0) { // wait until a key is pressed
+                let key = Keyboard.keyPressed(); // check keyboard input
+            }
+            
+            if (key = 81) { // if key is 'q'
+                // q for quit program
+                let exit = true; // set exit flag to true to end the game loop
+            }
+            else {
+                // draw a pixel in your position
+                do Screen.setColor(true); // set pixel color to black
+                do Screen.drawPixel(x, y); // draw based on coordinates 
+
+                // handle arrow keys
+                if (key = 131) {let y = y - 1;} // up arrow - move up one pixel
+                if (key = 133) {let y = y + 1;} // down arrow - move down one pixel
+                if (key = 130) {let x = x - 1;} // left arrow - move left one pixel
+                if (key = 132) {let x = x + 1;} // right arrow - move right one pixel
+                
+                // ensure x and y stay within screen boundaries
+                if (x < 0) {let x = 0;}
+                if (x > 511) {let x = 511;}
+                if (y < 0) {let y = 0;}
+                if (y > 255) {let y = 255;}
+            }
+            
+            while (~(key = 0)) { // wait until key is released
+                let key = Keyboard.keyPressed(); // continuously check keyboard state
+            }
+        }
+        return;
+    }
+}

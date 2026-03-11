@@ -1,0 +1,14 @@
+class Main{
+    function void main() {
+        var Array a;
+        var int i;
+        let i = 0;
+        let a = Array.new(10000);
+
+        while (i<5000) {
+            let a[i] = -1;
+            let i = i + 1;
+        }
+        return;
+    }
+    }
